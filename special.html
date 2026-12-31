@@ -321,24 +321,47 @@ const heartContainer = document.getElementById("hearts");
 let noCount = 0;
 
 /* ==================================
- ROMANTIC BACKGROUND MUSIC
-================================== */
-song.volume = 0.6;
-function playMusic() {
- if (song.paused) {
-  song.play().catch(error => {
-   console.warn("Music could not play. Check your MP3 file:", error);
-  });
- }
-}
+    /* ===================================
+       🎵 AUTOMATIC BACKGROUND MUSIC
+    =================================== */
 
-/* ==================================
- NO BUTTON LOGIC
-================================== */
-playMusic();
+    if (song) {
+
+        song.volume = 1.0;
+        song.loop = true;
+        song.autoplay = true;
+        song.preload = "auto";
+
+        async function playMusic() {
+            if (!song.paused) return;
+
+            try {
+                await song.play();
+
+                console.log("💗 Music started successfully!");
+
+                if (musicToggle) {
+                    musicToggle.textContent = "⏸️ Pause Music";
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Automatic music playback failed:",
+                    error.name,
+                    error.message
+                );
+
+                if (error.name === "NotAllowedError") {
+                    console.log(
+                        "Browser requires user interaction before playing audio."
+                    );
+                }
+
+            }
+        }
 noBtn.addEventListener("click", () => {
  // Start music after user interaction
- playMusic();
  noCount++;
  if (noCount === 1) {
   // YES becomes bigger
