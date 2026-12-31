@@ -324,24 +324,19 @@ let noCount = 0;
     /* ===================================
        🎵 AUTOMATIC BACKGROUND MUSIC
     =================================== */
+if (song) {
+   song.volume = 1.0;
+   song.loop = true;
+   song.autoplay = true;
+   song.preload = "auto";
 
-    if (song) {
-
-        song.volume = 1.0;
-        song.loop = true;
-        song.autoplay = true;
-        song.preload = "auto";
-
-        async function playMusic() {
-            if (!song.paused) return;
-
-            try {
-                await song.play();
-
-                console.log("💗 Music started successfully!");
-
-                if (musicToggle) {
-                    musicToggle.textContent = "⏸️ Pause Music";
+   async function playMusic() {
+      if (!song.paused) return;
+      try {
+         await song.play();
+         console.log("💗 Music started successfully!");
+         if (musicToggle) {
+               musicToggle.textContent = "⏸️ Pause Music";
                 }
 
             } catch (error) {
@@ -360,6 +355,7 @@ let noCount = 0;
 
             }
         }
+}
 noBtn.addEventListener("click", () => {
  // Start music after user interaction
  noCount++;
