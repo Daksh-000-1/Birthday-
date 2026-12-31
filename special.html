@@ -469,7 +469,7 @@ body {
   </h2>
 
   <p class="birthday-counter" id="birthdayCounter">
-   1 / 10
+   
   </p>
 
   <p class="birthday-subtext">
@@ -743,7 +743,7 @@ function showBirthdayWish() {
 
  birthdayCount++;
 
- if (birthdayCount > 10) {
+ if (birthdayCount > 25) {
 
   finishBirthdayCelebration();
 
@@ -754,9 +754,6 @@ function showBirthdayWish() {
  birthdayTitle.innerText =
   "Happy Birthday Tishu❤️";
 
- birthdayCounter.innerText =
-  birthdayCount + " / 10";
-
  // Restart pop animation
 
  birthdayTitle.style.animation = "none";
@@ -764,7 +761,7 @@ function showBirthdayWish() {
  void birthdayTitle.offsetWidth;
 
  birthdayTitle.style.animation =
-  "birthdayPop 1.5s ease";
+  "birthdayPop 0.5s ease";
 
  // Show next birthday wish after 2 seconds
 
@@ -782,9 +779,9 @@ function showBirthdayWish() {
 
 const balloonSymbols = [
  "🎈",
+ "❤️",
  "🎈",
- "🎈",
- "🎈",
+ "❤️",
  "🎈"
 ];
 
